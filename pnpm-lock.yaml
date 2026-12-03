@@ -46,8 +46,8 @@ importers:
         version: 5.1.0(@types/react@19.3.3)(react@19.3.1)
     devDependencies:
       '@heiwa4126/vite-plugin-minify-html':
-        specifier: 0.0.4-rc.2
-        version: 0.0.4-rc.2(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2))
+        specifier: 0.0.4
+        version: 0.0.4(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2))
       '@types/node':
         specifier: ^26.6.11
         version: 26.6.11
@@ -177,8 +177,8 @@ packages:
   '@emotion/weak-memoize@0.4.0':
     resolution: {integrity: sha512-snKqtPW01tN0ui7yu9rGv69aJXr/a/Ywvl11sUjNtEcRc+ng/mQriFL0wLXMef74iHa/EkftbDzU9F8iFbH+zg==}
 
-  '@heiwa4126/vite-plugin-minify-html@0.0.4-rc.2':
-    resolution: {integrity: sha512-Nwr3TMhv7rPw5fOjPRiCvnaoXcfTgBn+7imayRzU90uTB2HML3RVtCN1ZXEfbgrZRwDbI0YgoeqwSQHs/YVvNg==}
+  '@heiwa4126/vite-plugin-minify-html@0.0.4':
+    resolution: {integrity: sha512-vjkXQ2yyJaY8AX6DmM/kMreS1wEC/vBUPrafsI31ZY67H4m0cxZhY2QwPnTFPQah+YGWIbB0M5xR3ANyign1BQ==}
     engines: {node: '>=22.13'}
     peerDependencies:
       vite: '>=5'
@@ -1807,7 +1807,7 @@ snapshots:
 
   '@emotion/weak-memoize@0.4.0': {}
 
-  '@heiwa4126/vite-plugin-minify-html@0.0.4-rc.2(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2))':
+  '@heiwa4126/vite-plugin-minify-html@0.0.4(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2))':
     dependencies:
       html-minifier-next: 9.1.3
       html-minifier-terser: 7.2.0

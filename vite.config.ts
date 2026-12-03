@@ -1,6 +1,7 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig, lazyPlugins, loadEnv } from "vite-plus";
 import { minifyHtml2 } from "@heiwa4126/vite-plugin-minify-html";
+import { manualChunks } from "./src/plugins/rolldown-manual-chunks";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
@@ -29,30 +30,11 @@ export default defineConfig(({ mode }) => {
               dropDebugger: true,
             },
           },
-          codeSplitting: {
-            groups: [
-              {
-                name: "d",
-                test: /node_modules[\\/](react-dom|react-router-dom)([\\/]|$)/,
-                priority: 30,
-              },
-              {
-                name: "r",
-                test: /node_modules[\\/]react([\\/]|$)/,
-                priority: 20,
-              },
-              {
-                name: "e",
-                test: /node_modules[\\/]@emotion[\\/]/,
-                priority: 10,
-              },
-              {
-                name: "m",
-                test: /node_modules[\\/]@mui[\\/]material([\\/]|$)/,
-                priority: 5,
-              },
-            ],
-          },
+          codeSplitting: manualChunks({
+            "react-packages": ["react", "react-dom", "react-router-dom"],
+            emotion: ["@emotion/react", "@emotion/styled"],
+            mui: ["@mui/material", "@mui/icons-material"],
+          }),
         },
       },
     },

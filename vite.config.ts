@@ -1,6 +1,26 @@
 import react from "@vitejs/plugin-react";
-import { defineConfig, loadEnv, lazyPlugins } from "vite-plus";
-import { ViteMinifyPlugin } from "vite-plugin-minify";
+import { minify } from "html-minifier-next";
+import { defineConfig, lazyPlugins, loadEnv, type Plugin } from "vite-plus";
+
+const htmlMinifier: Plugin = {
+  name: "html-minifier-next",
+  apply: "build",
+  transformIndexHtml: {
+    order: "post",
+    handler(html) {
+      return minify(html, {
+        removeComments: true,
+        collapseWhitespace: true,
+        collapseBooleanAttributes: true,
+        removeAttributeQuotes: false,
+        removeEmptyAttributes: true,
+        minifyCSS: true,
+        minifyJS: true,
+        minifyURLs: true,
+      });
+    },
+  },
+};
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
@@ -17,7 +37,7 @@ export default defineConfig(({ mode }) => {
       rules: { "vite-plus/prefer-vite-plus-imports": "error" },
       options: { typeAware: true, typeCheck: true },
     },
-    plugins: lazyPlugins(() => [react(), ViteMinifyPlugin({})]),
+    plugins: lazyPlugins(() => [react(), htmlMinifier]),
     // base: process.env.VITE_BASE_URL || "/",
     base: process.env.GITHUB_REPOSITORY?.split("/")[1] ?? "./", // for GitHUb Actions
     build: {
